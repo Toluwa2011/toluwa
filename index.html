@@ -1,96 +1,588 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script defer src="/_vercel/insights/script.js"></script>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@exampledev/new.css@1.1.2/new.min.css"
-    />
-    <title>Vercel HTML Starter</title>
-    <meta
-      name="description"
-      content="High-performance HTML based website template."
-    />
-  </head>
-  <body>
-    <h1>Vercel HTML Starter</h1>
-    <p>
-      This template is a simple, but powerful single
-      <code>index.html</code> file deployed to
-      <a href="https://vercel.com">Vercel</a>. When your site is deployed, all
-      static assets (like HTML, JavaScript, CSS, images, and more) are deployed
-      globally to every
-      <a href="https://vercel.com/docs/concepts/edge-network/overview"
-        >Vercel Edge Network</a
-      >
-      region.
-    </p>
-    <h2>Simple, privacy-friendly analytics</h2>
-    <p>
-      Want to understand your visitor traffic? Vercel Analytics gives you
-      first-party, privacy-friendly traffic analytics for your HTML site. This
-      template is already configured using the following script:
-    </p>
-    <pre><code>&lt;script defer src="/_vercel/insights/script.js"&gt;&lt;/script&gt;</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/analytics">Vercel Analytics</a>.
-    </p>
-    <h2>Integrated with git</h2>
-    <p>
-      Deploying updates to your site is as simple as
-      <code>git push</code> thanks to Vercel's advanced
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-      Support for GitHub, GitLab, Bitbucket is zero-configuration, and with the
-      flexible Vercel CLI and API, you can integrate with any tool possible.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/git">Git Integration</a>.
-    </p>
-    <h2>Fast <code>gzip</code> compression</h2>
-    <p>
-      To help ensure the smallest possible file sizes for your static assets,
-      the Vercel Edge Network compresses files by default using
-      <code>gzip</code>. You can also optionally use
-      <code>brotli</code> compressesion if you prefer.
-    </p>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/edge-network/compression"
-        >compression</a
-      >.
-    </p>
-    <h2>Advanced routing configuration</h2>
-    <p>
-      Vercel gives you a variety of ways to configure the routing of your
-      website. For example, adding redirects, rewrites, or headers to your page.
-      While you can use <code>vercel.json</code> to define these through JSON,
-      you can also express your routing configuration as code using
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-    <p>
-      Middleware runs before the
-      <a href="https://vercel.com/docs/concepts/edge-network/caching"
-        >Vercel Edge Network Cache</a
-      >, so you can configure routing exactly as your application needs. For
-      example, this template uses <code>middleware.js</code> defined in the root
-      of the repository to add additional security headers to the site:
-    </p>
-    <pre><code>referrer-policy: origin-when-cross-origin
-strict-transport-security: max-age=31536000; includeSubDomains; preload
-x-content-type-options: nosniff
-x-dns-prefetch-control: on
-x-frame-options: DENY</code></pre>
-    <p>
-      Learn more about
-      <a href="https://vercel.com/docs/concepts/functions/edge-middleware"
-        >Vercel Edge Middleware</a
-      >.
-    </p>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Greenfield Academy</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+      color: #333;
+      background: #f7f9fc;
+    }
+
+    header {
+      background: #063970;
+      color: white;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    }
+
+    .navbar {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 25px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+
+    .logo span {
+      color: #f7c948;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 25px;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    nav a:hover {
+      color: #f7c948;
+    }
+
+    .hero {
+      min-height: 600px;
+      background:
+        linear-gradient(rgba(6,57,112,0.78), rgba(6,57,112,0.78)),
+        url("https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1600&q=80")
+        center/cover;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 40px 20px;
+    }
+
+    .hero-content {
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      background: #f7c948;
+      color: #063970;
+      padding: 13px 25px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      margin: 5px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: #ffd866;
+      transform: translateY(-2px);
+    }
+
+    section {
+      padding: 70px 20px;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+    }
+
+    .section-title {
+      text-align: center;
+      color: #063970;
+      margin-bottom: 45px;
+      font-size: 2.2rem;
+    }
+
+    .about {
+      background: white;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+    }
+
+    .about h3 {
+      color: #063970;
+      margin-bottom: 15px;
+      font-size: 1.6rem;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 25px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-7px);
+    }
+
+    .card .icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      color: #063970;
+      margin-bottom: 10px;
+    }
+
+    .programs {
+      background: #eef5fb;
+    }
+
+    .program-card {
+      border-top: 5px solid #f7c948;
+    }
+
+    .stats {
+      background: #063970;
+      color: white;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      text-align: center;
+      gap: 20px;
+    }
+
+    .stat h2 {
+      color: #f7c948;
+      font-size: 2.5rem;
+    }
+
+    .news-card {
+      text-align: left;
+    }
+
+    .news-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+
+    .news-card h3 {
+      color: #063970;
+      margin-bottom: 8px;
+    }
+
+    .contact {
+      background: white;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px;
+    }
+
+    .contact-info h3 {
+      color: #063970;
+      margin-bottom: 15px;
+    }
+
+    .contact-info p {
+      margin: 12px 0;
+    }
+
+    form {
+      background: #f7f9fc;
+      padding: 25px;
+      border-radius: 10px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      padding: 13px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    footer {
+      background: #03264d;
+      color: white;
+      padding: 30px 20px;
+      text-align: center;
+    }
+
+    footer p {
+      margin: 5px;
+    }
+
+    .menu-toggle {
+      display: none;
+      font-size: 1.8rem;
+      cursor: pointer;
+    }
+
+    @media (max-width: 800px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      nav ul {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: #063970;
+        flex-direction: column;
+        padding: 20px;
+        text-align: center;
+      }
+
+      nav ul.active {
+        display: flex;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <div class="navbar">
+      <div class="logo">Greenfield <span>Academy</span></div>
+
+      <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+
+      <nav>
+        <ul id="navLinks">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#news">News</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Inspiring Excellence, Building Futures</h1>
+      <p>
+        Welcome to Greenfield Academy, where every student is encouraged
+        to learn, grow, discover their potential and make a difference.
+      </p>
+
+      <a href="#about" class="btn">Discover Our School</a>
+      <a href="#contact" class="btn">Apply Now</a>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <div class="container">
+      <h2 class="section-title">About Our School</h2>
+
+      <div class="about-grid">
+        <img
+          src="https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1000&q=80"
+          alt="School building"
+        >
+
+        <div>
+          <h3>Learning Beyond the Classroom</h3>
+
+          <p>
+            Greenfield Academy is a modern learning community dedicated
+            to academic excellence, character development and innovation.
+            Our experienced teachers create a supportive environment
+            where students can thrive.
+          </p>
+
+          <br>
+
+          <p>
+            We believe education should prepare young people not only
+            for examinations, but also for leadership, creativity,
+            collaboration and responsible citizenship.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="programs" id="programs">
+    <div class="container">
+      <h2 class="section-title">Our Programs</h2>
+
+      <div class="cards">
+
+        <div class="card program-card">
+          <div class="icon">📚</div>
+          <h3>Primary School</h3>
+          <p>
+            Building strong foundations through engaging lessons,
+            creativity and hands-on learning.
+          </p>
+        </div>
+
+        <div class="card program-card">
+          <div class="icon">🎓</div>
+          <h3>Secondary School</h3>
+          <p>
+            Preparing students for higher education and future careers
+            through a broad academic curriculum.
+          </p>
+        </div>
+
+        <div class="card program-card">
+          <div class="icon">🔬</div>
+          <h3>STEM Program</h3>
+          <p>
+            Encouraging innovation and problem-solving through science,
+            technology, engineering and mathematics.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Statistics -->
+  <section class="stats">
+    <div class="container">
+      <div class="stats-grid">
+
+        <div class="stat">
+          <h2>25+</h2>
+          <p>Years of Excellence</p>
+        </div>
+
+        <div class="stat">
+          <h2>1,200+</h2>
+          <p>Students</p>
+        </div>
+
+        <div class="stat">
+          <h2>85+</h2>
+          <p>Qualified Teachers</p>
+        </div>
+
+        <div class="stat">
+          <h2>98%</h2>
+          <p>Graduation Rate</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- News -->
+  <section id="news">
+    <div class="container">
+      <h2 class="section-title">Latest News</h2>
+
+      <div class="cards">
+
+        <div class="card news-card">
+          <img
+            src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=800&q=80"
+            alt="Students in classroom"
+          >
+          <h3>New Academic Session Begins</h3>
+          <p>
+            We welcome all our students back for another exciting year
+            of learning and discovery.
+          </p>
+        </div>
+
+        <div class="card news-card">
+          <img
+            src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=800&q=80"
+            alt="Teacher teaching students"
+          >
+          <h3>Science Fair 2026</h3>
+          <p>
+            Our students showcase creative projects and innovative
+            solutions at this year's science fair.
+          </p>
+        </div>
+
+        <div class="card news-card">
+          <img
+            src="https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=800&q=80"
+            alt="Students playing basketball"
+          >
+          <h3>Inter-School Sports Festival</h3>
+          <p>
+            Students demonstrate teamwork and sportsmanship during
+            our annual athletics festival.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <h2 class="section-title">Contact Us</h2>
+
+      <div class="contact-grid">
+
+        <div class="contact-info">
+          <h3>Get in Touch</h3>
+
+          <p>📍 25 Education Avenue, Lagos, Nigeria</p>
+          <p>📞 +234 800 123 4567</p>
+          <p>✉️ info@greenfieldacademy.edu</p>
+
+          <br>
+
+          <h3>School Hours</h3>
+          <p>Monday – Friday: 8:00 AM – 4:00 PM</p>
+          <p>Saturday – Sunday: Closed</p>
+        </div>
+
+        <form onsubmit="sendMessage(event)">
+          <input
+            type="text"
+            id="name"
+            placeholder="Your Name"
+            required
+          >
+
+          <input
+            type="email"
+            id="email"
+            placeholder="Your Email"
+            required
+          >
+
+          <textarea
+            id="message"
+            placeholder="Your Message"
+            required
+          ></textarea>
+
+          <button type="submit" class="btn">Send Message</button>
+        </form>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Greenfield Academy. All Rights Reserved.</p>
+    <p>Excellence • Integrity • Innovation</p>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById("navLinks").classList.toggle("active");
+    }
+
+    function sendMessage(event) {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value;
+
+      alert(
+        "Thank you, " + name +
+        "! Your message has been received."
+      );
+
+      event.target.reset();
+    }
+  </script>
+
+</body>
 </html>
+
